@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="222 200 580 580" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <title>Luciole AI</title>
+  <defs>
+    <!-- Bleu nuit → violet -->
+    <linearGradient id="head" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#1B2470"/>
+      <stop offset="1" stop-color="#4A27A8"/>
+    </linearGradient>
+    <linearGradient id="wingL" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22298A"/>
+      <stop offset="1" stop-color="#6A35C9"/>
+    </linearGradient>
+    <linearGradient id="wingR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22298A"/>
+      <stop offset="1" stop-color="#6A35C9"/>
+    </linearGradient>
+    <!-- Or → jaune néon -->
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFAE1F"/>
+      <stop offset="0.55" stop-color="#FFD12E"/>
+      <stop offset="1" stop-color="#FFF15C"/>
+    </linearGradient>
+    <linearGradient id="dot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE45A"/>
+      <stop offset="1" stop-color="#FFB020"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE34D" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#FFE34D" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#FFE34D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  
+
+  <!-- Composition centrée optiquement -->
+  <g transform="translate(0 24)">
+
+    <!-- Halo doux -->
+    
+
+    <!-- Ailes -->
+    <g stroke="#FFFFFF" stroke-width="14">
+      <ellipse cx="378" cy="430" rx="138" ry="86" transform="rotate(-24 378 430)" fill="url(#wingL)"/>
+      <ellipse cx="646" cy="430" rx="138" ry="86" transform="rotate(24 646 430)" fill="url(#wingR)"/>
+    </g>
+    
+
+    <!-- Antennes -->
+    <g fill="none" stroke="#1B2470" stroke-width="22" stroke-linecap="round">
+      <path d="M488 322 Q 472 262 432 240"/>
+      <path d="M536 322 Q 552 262 592 240"/>
+    </g>
+    <circle cx="426" cy="236" r="21" fill="url(#dot)"/>
+    <circle cx="598" cy="236" r="21" fill="url(#dot)"/>
+
+    <!-- Tête -->
+    <circle cx="512" cy="376" r="74" fill="url(#head)" stroke="#FFFFFF" stroke-width="12"/>
+    
+
+    <!-- Abdomen lumineux -->
+    <path d="M512 456 C 592 456 620 556 604 638 C 590 710 550 752 512 752 C 474 752 434 710 420 638 C 404 556 432 456 512 456 Z"
+          fill="url(#gold)" stroke="#FFFFFF" stroke-width="12"/>
+    
+
+    <!-- Cœur lumineux -->
+    
+
+    <!-- Réseau -->
+    <path d="M476 604 L 512 562 L 548 604 L 512 656 Z M476 604 H 548"
+          fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#FFFFFF">
+      <circle cx="512" cy="562" r="20"/>
+      <circle cx="476" cy="604" r="18"/>
+      <circle cx="548" cy="604" r="18"/>
+      <circle cx="512" cy="656" r="20"/>
+    </g>
+  </g>
+</svg>

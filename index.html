@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LucioleAI · Votre équipe IA, pour votre commerce</title>
+  <meta name="description" content="Léa et ses 12 experts IA gèrent votre marketing, vos clients, vos factures et vos papiers. Rejoignez la liste d'attente de LucioleAI.">
+  <meta name="theme-color" content="#07110D">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LucioleAI · Petite étincelle, grand impact pour votre activité">
+  <meta property="og:description" content="Une équipe de 13 experts IA pour votre commerce, 24 h/24. Rejoignez la liste d'attente.">
+  <meta property="og:image" content="assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07110D;
+      --bg-2: #0B1813;
+      --halo: #1C3A2B;
+      --ink: #F4F5F2;
+      --muted: #AEB8B2;
+      --dim: #7E8A84;
+      --gold: #F2C14E;
+      --gold-2: #FFD12E;
+      --card: #0F1D17;
+      --line: rgba(255,255,255,.10);
+      --line-2: rgba(255,255,255,.16);
+      --radius: 22px;
+      --max: 1160px;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+    em.sig { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--gold); letter-spacing: -.01em; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+    }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -.025em; line-height: 1.06; }
+    h2 { font-size: clamp(34px, 5vw, 56px); }
+    .lead { color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); max-width: 60ch; }
+    section { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
+    .sec-head { display: grid; gap: 18px; margin-bottom: 56px; max-width: 760px; }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(7,17,13,.72);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s;
+    }
+    .nav.scrolled { border-color: var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.02em; }
+    .brand img { width: 36px; height: 36px; }
+    .brand span b { color: var(--gold); font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 15px; color: var(--muted); }
+    .nav-links a { text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ---------- Buttons & form ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 48px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer;
+      font: 600 15px/1 var(--sans); text-decoration: none; white-space: nowrap;
+      background: var(--gold); color: #1A1405;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      box-shadow: 0 8px 30px -10px rgba(242,193,78,.6);
+    }
+    .btn:hover { transform: translateY(-1px); background: var(--gold-2); box-shadow: 0 12px 36px -10px rgba(242,193,78,.75); }
+    .btn:active { transform: translateY(0); }
+    .btn.small { height: 40px; padding: 0 18px; font-size: 14px; }
+    .btn svg { width: 16px; height: 16px; }
+
+    .waitlist { width: 100%; max-width: 520px; }
+    .field {
+      display: flex; gap: 6px; padding: 6px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field:focus-within { border-color: rgba(242,193,78,.7); box-shadow: 0 0 0 4px rgba(242,193,78,.12); }
+    .field input {
+      flex: 1; min-width: 0; height: 48px; padding: 0 18px;
+      background: transparent; border: 0; outline: 0; color: var(--ink);
+      font: 400 16px var(--sans);
+    }
+    .field input::placeholder { color: var(--dim); }
+    .form-note { margin: 14px 4px 0; font-size: 14px; color: var(--dim); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+    .form-note span { display: inline-flex; align-items: center; gap: 6px; }
+    .form-note svg { width: 14px; height: 14px; color: var(--gold); }
+    .form-msg { margin: 12px 4px 0; font-size: 14px; min-height: 20px; color: #FF9C8A; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .success {
+      display: none; padding: 20px 22px 18px; border-radius: 20px; text-align: left;
+      background: linear-gradient(135deg, rgba(242,193,78,.14), rgba(242,193,78,.04));
+      border: 1px solid rgba(242,193,78,.45);
+      box-shadow: 0 20px 60px -30px rgba(242,193,78,.6);
+    }
+    .s-top { display: flex; align-items: center; gap: 14px; }
+    .success .check { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: #1A1405; display: grid; place-items: center; }
+    .success .check svg { width: 20px; height: 20px; }
+    .success strong { display: block; font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
+    .success small { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; margin-top: 2px; }
+    .s-team { display: flex; margin: 16px 0 0 2px; }
+    .s-team img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid #1A2A20; margin-left: -8px; }
+    .s-team img:first-child { margin-left: 0; border-color: var(--gold); }
+    .s-cap { margin-top: 10px; font-size: 13px; color: var(--dim); }
+    .s-cap em { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 15px; }
+    .waitlist.done form { display: none; }
+    .waitlist.done .success { display: block; }
+    .waitlist.done + .form-note, .waitlist.done .form-note { display: none; }
+    /* Animation de fête */
+    .celebrate .success { animation: s-in .6s cubic-bezier(.16,1,.3,1) both, s-glow 1.6s ease-out .3s; }
+    .celebrate .check { animation: pop .55s cubic-bezier(.34,1.8,.5,1) .15s both; }
+    .celebrate .s-team img { animation: pop .5s cubic-bezier(.34,1.8,.5,1) both; animation-delay: calc(.35s + var(--i) * 55ms); }
+    @keyframes s-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+    @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+    @keyframes s-glow { 0% { box-shadow: 0 0 0 0 rgba(242,193,78,.55); } 100% { box-shadow: 0 0 0 22px rgba(242,193,78,0), 0 20px 60px -30px rgba(242,193,78,.6); } }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+    .btn[disabled] { opacity: .7; cursor: progress; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: clamp(40px, 7vw, 90px) 0 clamp(70px, 9vw, 120px); overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto; height: 120%;
+      background: radial-gradient(60% 55% at 70% 30%, rgba(28,58,43,.95), transparent 70%);
+      pointer-events: none;
+    }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; }
+    .hero h1 { font-size: clamp(44px, 6.4vw, 84px); margin: 22px 0 24px; }
+    .hero .lead { margin: 0 0 34px; }
+
+    /* constellation */
+    .constellation { position: relative; aspect-ratio: 1; width: 100%; max-width: 540px; justify-self: center; }
+    .constellation .ring {
+      position: absolute; inset: 9%; border-radius: 50%;
+      border: 1px dashed rgba(255,255,255,.12);
+    }
+    .constellation .ring.inner { inset: 27%; border-style: solid; border-color: rgba(242,193,78,.18); }
+    .constellation .glow {
+      position: absolute; left: 50%; top: 50%; width: 62%; aspect-ratio: 1; transform: translate(-50%,-50%);
+      background: radial-gradient(circle, rgba(242,193,78,.28), rgba(242,193,78,.06) 45%, transparent 70%);
+      border-radius: 50%;
+    }
+    .lea {
+      position: absolute; left: 50%; top: 50%; width: 32%; transform: translate(-50%,-50%);
+      text-align: center;
+    }
+    .lea img {
+      width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 0 8px rgba(242,193,78,.12), 0 20px 60px -10px rgba(0,0,0,.7);
+    }
+    .lea .tag {
+      position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%);
+      background: var(--gold); color: #1A1405; font-size: 12px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+    }
+    .orbit { position: absolute; inset: 0; animation: spin 90s linear infinite; }
+    .orbit .agent {
+      position: absolute; left: 50%; top: 50%; width: 15%;
+      transform: rotate(var(--a)) translateY(-270%) rotate(calc(-1 * var(--a)));
+      margin: -7.5% 0 0 -7.5%;
+    }
+    .orbit .agent img {
+      width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+      border: 2px solid rgba(255,255,255,.22);
+      box-shadow: 0 10px 30px -8px rgba(0,0,0,.7);
+      animation: spin 90s linear infinite reverse;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .orbit .agent { animation: none; }
+    .fly {
+      position: absolute; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold-2); box-shadow: 0 0 10px 3px rgba(255,209,46,.55);
+      animation: blink 4s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100% { opacity: .15; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-8px); } }
+
+    /* ---------- Problem ---------- */
+    .problem { background: var(--bg-2); border-block: 1px solid var(--line); }
+    .problem .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .tasklist {
+      position: relative; border-radius: var(--radius); background: var(--card);
+      border: 1px solid var(--line); overflow: hidden;
+      box-shadow: 0 40px 80px -40px rgba(0,0,0,.7);
+    }
+    .tl-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+    .tl-head strong { font-weight: 600; font-size: 15px; }
+    .tl-head span { font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .tl-rows { list-style: none; margin: 0; padding: 6px 24px 0; max-height: 340px; overflow: hidden;
+      -webkit-mask: linear-gradient(#000 55%, transparent 92%); mask: linear-gradient(#000 55%, transparent 92%); }
+    .tl-rows li { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: 15px; }
+    .tl-rows li::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid rgba(255,255,255,.25); }
+    .tl-rows li em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--dim); white-space: nowrap; }
+    .tl-rows li em.late { color: var(--gold); }
+    .tl-foot { margin-top: -40px; position: relative; padding: 14px 24px 18px; font-size: 13px; color: var(--muted); text-align: center; }
+    .problem blockquote { margin: 32px 0 0; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -.02em; line-height: 1.25; }
+
+    /* ---------- How ---------- */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+    .step { padding: 34px 32px 8px 0; position: relative; }
+    .step + .step { padding-left: 32px; border-left: 1px solid var(--line); }
+    .step .num { font-family: var(--serif); font-style: italic; font-size: 44px; color: var(--gold); line-height: 1; }
+    .step h3 { font-size: 24px; margin: 20px 0 10px; }
+    .step p { color: var(--muted); margin: 0; }
+    .chat {
+      margin-top: 56px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--card); padding: 28px; display: grid; gap: 18px; max-width: 760px;
+    }
+    .bubble { display: flex; gap: 14px; align-items: flex-start; }
+    .bubble img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
+    .bubble .you { width: 40px; height: 40px; border-radius: 50%; flex: none; background: #26322C; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .bubble p { margin: 0; padding: 12px 16px; border-radius: 16px; background: rgba(255,255,255,.05); }
+    .bubble.me p { background: rgba(242,193,78,.1); border: 1px solid rgba(242,193,78,.2); }
+    .todo { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+    .todo li { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+    .todo li img { width: 22px; height: 22px; border-radius: 50%; }
+    .todo li b { color: var(--ink); font-weight: 600; }
+    .todo .ok { margin-left: auto; font-size: 12px; font-weight: 600; color: #8FE3B0; background: rgba(120,220,160,.1); padding: 3px 10px; border-radius: 999px; }
+
+    /* ---------- Team ---------- */
+    .team-lead {
+      display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center;
+      padding: 28px; border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(242,193,78,.10), rgba(242,193,78,.02));
+      border: 1px solid rgba(242,193,78,.3); margin-bottom: 48px;
+    }
+    .team-lead img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+    .team-lead h3 { font-size: 30px; }
+    .team-lead .trait { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 20px; }
+    .team-lead p { margin: 8px 0 0; color: var(--muted); }
+    .group { margin-top: 44px; }
+    .group-title { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+    .group-title h3 { font-size: 22px; }
+    .group-title span { color: var(--dim); font-size: 14px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+    .card {
+      padding: 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--line);
+      transition: border-color .25s, transform .25s, background .25s;
+    }
+    .card:hover { border-color: rgba(242,193,78,.45); transform: translateY(-2px); background: #12231B; }
+    .card .who { display: flex; align-items: center; gap: 14px; }
+    .card img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+    .card strong { display: block; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+    .card .trait { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 15px; }
+    .card .role { margin-top: 14px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 600; }
+    .card p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+
+    /* ---------- Values ---------- */
+    .values .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .value { padding: 32px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); }
+    .value .icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(242,193,78,.12); color: var(--gold); margin-bottom: 22px; }
+    .value .icon svg { width: 22px; height: 22px; }
+    .value h3 { font-size: 22px; margin-bottom: 8px; }
+    .value p { color: var(--muted); margin: 0; }
+
+    /* ---------- Différence ---------- */
+    .versus { background: var(--bg-2); border-block: 1px solid var(--line); }
+    .vs-table { position: relative; display: grid; grid-template-columns: .8fr 1fr 1.15fr; }
+    .vs-table .col-luciole {
+      position: absolute; top: 0; bottom: 0; right: 0; left: calc(1.8 / 2.95 * 100%); border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(242,193,78,.10), rgba(242,193,78,.03));
+      border: 1px solid rgba(242,193,78,.45);
+      box-shadow: 0 30px 80px -40px rgba(242,193,78,.45);
+    }
+    .vs-cell { padding: 22px 26px; border-top: 1px solid var(--line); position: relative; }
+    .vs-head { border-top: 0; padding-top: 28px; padding-bottom: 24px; }
+    .vs-head .lbl { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+    .vs-head .name { display: block; margin-top: 6px; font-size: 20px; font-weight: 600; letter-spacing: -.01em; color: var(--muted); }
+    .vs-head.us .name { color: var(--ink); display: flex; align-items: center; gap: 10px; }
+    .vs-head.us .name img { width: 30px; height: 30px; }
+    .vs-head.us .lbl { color: var(--gold); }
+    .vs-crit { font-weight: 600; font-size: 16px; padding-left: 0; }
+    .vs-them { color: var(--dim); display: flex; gap: 12px; }
+    .vs-us { color: var(--ink); display: flex; gap: 12px; border-top-color: rgba(242,193,78,.18); }
+    .vs-them span, .vs-us span { flex: 1 1 0; min-width: 0; }
+    .vs-them svg, .vs-us svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+    .vs-us svg { color: var(--gold); }
+    .vs-them svg { color: #5D6964; }
+    .vs-punch {
+      margin-top: 56px; text-align: center; font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; line-height: 1.2;
+    }
+    .vs-punch .dim { color: var(--dim); }
+    .vs-legal { margin-top: 28px; text-align: center; font-size: 12px; color: #5D6964; }
+    @media (max-width: 860px) {
+      .vs-table { grid-template-columns: 1fr; gap: 0; }
+      .vs-table .col-luciole, .vs-head { display: none; }
+      .vs-crit { padding: 28px 0 10px; border-top: 0; font-size: 18px; }
+      .vs-them, .vs-us { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+      .vs-them { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; }
+      .vs-us { border-color: rgba(242,193,78,.45); background: rgba(242,193,78,.07); border-top-left-radius: 0; border-top-right-radius: 0; }
+      .vs-them::before, .vs-us::before {
+        content: attr(data-l); display: block; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px;
+      }
+      .vs-them::before { color: #5D6964; }
+      .vs-us::before { color: var(--gold); }
+      .vs-them, .vs-us { flex-wrap: wrap; }
+      .vs-them::before, .vs-us::before { width: 100%; }
+    }
+
+    /* ---------- Objection : agent fait maison ---------- */
+    .diy .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 72px; align-items: start; }
+    .diy h2 { font-size: clamp(32px, 4.4vw, 52px); }
+    .diy h2 q { quotes: "« " " »"; color: var(--muted); display: block; margin-bottom: 14px; }
+    .diy .burn { margin: 26px 0 0; font-size: clamp(19px, 1.8vw, 22px); line-height: 1.45; }
+    .diy .burn b { color: var(--gold); font-weight: 600; }
+    .diy-points { margin-top: 40px; display: grid; gap: 28px; }
+    .diy-points div { padding-left: 22px; border-left: 2px solid rgba(242,193,78,.5); }
+    .diy-points h3 { font-size: 21px; margin-bottom: 6px; }
+    .diy-points p { margin: 0; color: var(--muted); }
+    .receipt {
+      position: sticky; top: 110px;
+      background: #F4F1E8; color: #1C1A14; border-radius: 6px; padding: 30px 28px 34px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 14px;
+      transform: rotate(1.2deg);
+      box-shadow: 0 40px 80px -30px rgba(0,0,0,.8);
+      -webkit-mask: radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 50% 100% / 18px 100% repeat-x;
+              mask: radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 50% 100% / 18px 100% repeat-x;
+    }
+    .receipt .r-head { text-align: center; border-bottom: 1px dashed #9A9482; padding-bottom: 16px; margin-bottom: 16px; }
+    .receipt .r-head strong { display: block; font-size: 16px; letter-spacing: .12em; }
+    .receipt .r-head span { color: #6E6858; font-size: 12px; }
+    .r-line { display: flex; align-items: baseline; gap: 8px; padding: 7px 0; }
+    .r-line span:first-child { flex: none; max-width: 60%; }
+    .r-line i { flex: 1; border-bottom: 1px dotted #9A9482; transform: translateY(-4px); min-width: 16px; }
+    .r-line b { flex: 0 1 auto; min-width: 0; font-weight: 700; text-align: right; }
+    .r-total { margin-top: 16px; padding-top: 16px; border-top: 2px solid #1C1A14; display: flex; justify-content: space-between; gap: 16px; font-weight: 700; font-size: 15px; }
+    .r-total b { color: #B3261E; text-align: right; }
+    .r-foot { margin-top: 18px; text-align: center; font-size: 12px; color: #6E6858; }
+    .diy-punch { margin-top: 72px; text-align: center; font-size: clamp(24px, 3vw, 36px); letter-spacing: -.02em; line-height: 1.2; }
+    @media (max-width: 960px) {
+      .diy .grid { grid-template-columns: 1fr; gap: 48px; }
+      .receipt { position: relative; top: 0; max-width: 440px; margin-inline: auto; transform: rotate(0.8deg); }
+    }
+
+    /* ---------- FAQ ---------- */
+    .cont { padding-top: 0; }
+    section[id] { scroll-margin-top: 72px; }
+    section.cont[id] { scroll-margin-top: 112px; }
+    .faq-sec .sec-head { margin-inline: auto; text-align: center; justify-items: center; }
+    .faq { max-width: 820px; margin-inline: auto; }
+    details { border-bottom: 1px solid var(--line); }
+    summary {
+      list-style: none; cursor: pointer; padding: 24px 0; font-size: 19px; font-weight: 500;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 26px; font-weight: 300; color: var(--gold); transition: transform .25s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { margin: 0 0 24px; color: var(--muted); max-width: 66ch; }
+
+    /* ---------- Final CTA ---------- */
+    .final { text-align: center; overflow: hidden; }
+    .final::before {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 600px; transform: translate(-50%,-50%);
+      background: radial-gradient(closest-side, rgba(28,58,43,.95), transparent);
+      pointer-events: none;
+    }
+    .final .wrap { position: relative; display: grid; justify-items: center; gap: 22px; }
+    .final img.logo { width: 96px; height: 96px; filter: drop-shadow(0 0 30px rgba(242,193,78,.35)); }
+    .final h2 { max-width: 16ch; }
+    .faces { display: flex; justify-content: center; margin: 8px 0 6px; }
+    .faces img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bg); margin-left: -10px; }
+    .faces img:first-child { margin-left: 0; }
+    .final .waitlist { margin-top: 10px; }
+    .final .form-note { justify-content: center; }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--dim); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+    /* ---------- Reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .hero .wrap, .problem .grid { grid-template-columns: 1fr; }
+      .constellation { max-width: 420px; margin-top: 20px; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step + .step { padding: 28px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+      .nav-links a:not(.btn) { display: none; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .field { flex-direction: column; border-radius: 22px; }
+      .field input { height: 50px; }
+      .field .btn { width: 100%; }
+      .values .grid { grid-template-columns: 1fr; }
+      .team-lead { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .value { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Formulaire caché pour que Netlify Forms détecte le formulaire au déploiement (ignoré ailleurs). -->
+  <form name="waitlist" data-netlify="true" netlify-honeypot="company" hidden>
+    <input type="email" name="email"><input type="text" name="source"><input type="text" name="company">
+  </form>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="LucioleAI, accueil">
+        <img src="assets/logo.svg" alt="" width="36" height="36">
+        <span>Luciole<b>AI</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#comment">Comment ça marche</a>
+        <a href="#equipe">L'équipe</a>
+        <a href="#difference">La différence</a>
+        <a href="#faq">Questions</a>
+        <a class="btn small" href="#rejoindre">Rejoindre la liste</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Liste d'attente ouverte</span>
+          <h1>Vous n'êtes plus seul.<br>Voici votre <em class="sig">équipe</em>.</h1>
+          <p class="lead">LucioleAI, c'est Léa, votre directrice des opérations IA, et 12 experts qui s'occupent de vos clients, de vos réseaux, de vos factures et de vos papiers. 24 h/24. Et c'est toujours vous qui décidez.</p>
+
+          <div class="waitlist" data-waitlist>
+            <form novalidate>
+              <div class="field">
+                <label class="hp">Entreprise <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+                <input type="email" name="email" placeholder="Votre adresse e-mail" autocomplete="email" required aria-label="Votre adresse e-mail">
+                <button class="btn" type="submit">Rejoindre la liste
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </button>
+              </div>
+              <p class="form-msg" role="alert" aria-live="polite"></p>
+            </form>
+            <div class="success" role="status">
+              <div class="s-top">
+                <div class="check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></div>
+                <div><strong>Bienvenue dans l'équipe !</strong><small>Vous êtes sur la liste. Léa vous écrit dès que votre accès est prêt, avec votre réduction sur l'abonnement.</small></div>
+              </div>
+              <div class="s-team" aria-hidden="true"></div>
+              <div class="s-cap"><em>Léa et ses 12 experts</em> ont hâte de travailler pour vous.</div>
+            </div>
+            <p class="form-note">
+              <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Réduction sur l'abonnement</span>
+              <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Aucune carte bancaire</span>
+              <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Zéro spam</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="constellation" aria-hidden="true">
+          <div class="glow"></div>
+          <div class="ring"></div>
+          <div class="ring inner"></div>
+          <div class="orbit" id="orbit"></div>
+          <div class="lea">
+            <img src="assets/agents/coo-face.jpg" alt="">
+            <span class="tag">Léa · votre COO IA</span>
+          </div>
+          <i class="fly" style="left:8%;top:18%;animation-delay:.2s"></i>
+          <i class="fly" style="left:88%;top:12%;animation-delay:1.4s"></i>
+          <i class="fly" style="left:92%;top:72%;animation-delay:2.3s"></i>
+          <i class="fly" style="left:4%;top:80%;animation-delay:3.1s"></i>
+          <i class="fly" style="left:50%;top:2%;animation-delay:.9s"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLÈME ============ -->
+    <section class="problem">
+      <div class="wrap grid">
+        <div class="reveal">
+          <span class="eyebrow">Le constat</span>
+          <h2 style="margin-top:18px">Votre activité ne grandit plus, parce que vous gérez <em class="sig">tout</em>.</h2>
+          <blockquote>Vous n'êtes pas débordé.<br>Vous êtes <em class="sig">seul</em>.</blockquote>
+        </div>
+        <div class="reveal">
+          <div class="tasklist">
+            <div class="tl-head"><strong>À faire ce soir</strong><span>22:58</span></div>
+            <ul class="tl-rows">
+              <li>Rappeler le client de ce matin<em class="late">en retard</em></li>
+              <li>Relancer les trois devis<em class="late">depuis 6 jours</em></li>
+              <li>Faire les factures du mois</li>
+              <li>Publier quelque chose sur Instagram<em class="late">depuis 2 semaines</em></li>
+              <li>Répondre aux avis Google</li>
+              <li>Relire le contrat du fournisseur<em>avant vendredi</em></li>
+              <li>Préparer l'annonce de recrutement</li>
+              <li>Comprendre pourquoi les ventes baissent</li>
+              <li>Monter la vidéo du nouveau produit</li>
+            </ul>
+            <div class="tl-foot">+ 14 autres tâches</div>
+          </div>
+          <p class="lead" style="margin-top:28px">Et chaque soir, la liste s'allonge. L'IA ? Vous en avez entendu parler, mais les outils sont pensés pour les grands groupes, pas pour les commerçants. Nous, on l'a pensée pour vous.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMMENT ÇA MARCHE ============ -->
+    <section id="comment">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Comment ça marche</span>
+          <h2>Vous ne parlez qu'à <em class="sig">Léa</em>. Elle s'occupe du reste.</h2>
+        </div>
+        <div class="steps reveal">
+          <div class="step">
+            <div class="num">01</div>
+            <h3>Vous lui dites ce qu'il faut</h3>
+            <p>Comme à une associée, avec vos mots. Pas de jargon, pas de réglages compliqués.</p>
+          </div>
+          <div class="step">
+            <div class="num">02</div>
+            <h3>Elle répartit le travail</h3>
+            <p>Léa confie chaque tâche au bon expert de l'équipe et vérifie que tout est fait.</p>
+          </div>
+          <div class="step">
+            <div class="num">03</div>
+            <h3>Vous gardez la main</h3>
+            <p>Vous recevez un récap clair. Rien d'important ne part sans votre accord.</p>
+          </div>
+        </div>
+
+        <div class="chat reveal" aria-label="Exemple d'échange avec Léa">
+          <div class="bubble me">
+            <div class="you">Vous</div>
+            <p>J'ai trois devis sans réponse et rien posté depuis deux semaines. Tu peux t'en occuper ?</p>
+          </div>
+          <div class="bubble">
+            <img src="assets/agents/coo-face.jpg" alt="Léa">
+            <div>
+              <p>Bien sûr. Je m'en charge avec l'équipe :</p>
+              <ul class="todo">
+                <li><img src="assets/agents/commercial-face.jpg" alt=""><span><b>Thomas</b> relance vos 3 devis</span><span class="ok">Terminé</span></li>
+                <li><img src="assets/agents/contenu-face.jpg" alt=""><span><b>Jade</b> prépare 4 publications</span><span class="ok">Terminé</span></li>
+                <li><img src="assets/agents/client-face.jpg" alt=""><span><b>Camille</b> répond aux 6 messages en attente</span><span class="ok">Terminé</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ÉQUIPE ============ -->
+    <section id="equipe" class="cont">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">L'équipe</span>
+          <h2>Treize experts. Une seule équipe. <em class="sig">24 h/24.</em></h2>
+          <p class="lead">Chacun règle un problème que vous connaissez par cœur.</p>
+        </div>
+
+        <div class="team-lead reveal">
+          <img src="assets/agents/coo-face.jpg" alt="Léa">
+          <div>
+            <span class="trait">votre bras droit</span>
+            <h3>Léa, directrice des opérations</h3>
+            <p>Trop de choses à gérer, seul ? Léa organise vos journées et vos priorités, confie chaque tâche au bon expert et vérifie que tout est fait.</p>
+          </div>
+        </div>
+
+        <div id="groups"></div>
+      </div>
+    </section>
+
+    <!-- ============ VALEURS ============ -->
+    <section class="values cont">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Notre promesse</span>
+          <h2>Petite étincelle, <em class="sig">grand impact</em>.</h2>
+        </div>
+        <div class="grid">
+          <div class="value reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>Clarté</h3>
+            <p>Chaque soir, un récap simple : ce qui a été fait, ce qui attend votre décision, ce qui compte demain.</p>
+          </div>
+          <div class="value reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>Vous décidez</h3>
+            <p>L'équipe propose, vous validez. Rien de sensible ne part sans votre accord.</p>
+          </div>
+          <div class="value reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Toujours là</h3>
+            <p>Le soir, le week-end, quand vous avez les mains prises : l'équipe ne dort jamais.</p>
+          </div>
+          <div class="value reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/><circle cx="12" cy="8" r="4"/></svg></div>
+            <h3>Pensée pour vous</h3>
+            <p>Pour les commerçants, artisans et indépendants. Pas pour les grands groupes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LA DIFFÉRENCE ============ -->
+    <section class="versus" id="difference">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">La différence</span>
+          <h2>ChatGPT et Claude vous répondent.<br>LucioleAI <em class="sig">travaille pour vous</em>.</h2>
+          <p class="lead">Les assistants IA généralistes sont d'excellents outils. Mais un outil, il faut savoir s'en servir, et trouver le temps de le faire. LucioleAI, c'est une équipe : elle connaît votre commerce, se répartit le travail et le fait.</p>
+        </div>
+        <div class="vs-table reveal">
+          <div class="col-luciole" aria-hidden="true"></div>
+          <div class="vs-cell vs-head"></div>
+          <div class="vs-cell vs-head"><span class="lbl">Assistant IA généraliste</span><span class="name">ChatGPT, Claude…</span></div>
+          <div class="vs-cell vs-head us"><span class="lbl">Votre équipe</span><span class="name"><img src="assets/logo.svg" alt="">LucioleAI</span></div>
+            <div class="vs-cell vs-crit">Pour qui ?</div>
+            <div class="vs-cell vs-them" data-l="Assistant généraliste"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 10h7"/></svg><span>Tout le monde, pour tout faire.</span></div>
+            <div class="vs-cell vs-us" data-l="LucioleAI"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8" fill="rgba(242,193,78,.15)"/><path d="M6.5 10.3l2.4 2.4 4.6-5.2"/></svg><span>Les commerçants, artisans et indépendants. Rien d'autre.</span></div>
+            <div class="vs-cell vs-crit">Par où commencer ?</div>
+            <div class="vs-cell vs-them" data-l="Assistant généraliste"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 10h7"/></svg><span>Une page blanche : à vous de savoir quoi demander, et comment le formuler.</span></div>
+            <div class="vs-cell vs-us" data-l="LucioleAI"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8" fill="rgba(242,193,78,.15)"/><path d="M6.5 10.3l2.4 2.4 4.6-5.2"/></svg><span>Vous parlez à Léa comme à une associée. Elle connaît votre activité et vous propose quoi faire.</span></div>
+            <div class="vs-cell vs-crit">Qui organise ?</div>
+            <div class="vs-cell vs-them" data-l="Assistant généraliste"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 10h7"/></svg><span>Vous, d'une conversation à l'autre.</span></div>
+            <div class="vs-cell vs-us" data-l="LucioleAI"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8" fill="rgba(242,193,78,.15)"/><path d="M6.5 10.3l2.4 2.4 4.6-5.2"/></svg><span>Léa répartit le travail entre 12 experts et vérifie que tout est fait.</span></div>
+            <div class="vs-cell vs-crit">Ce que vous obtenez</div>
+            <div class="vs-cell vs-them" data-l="Assistant généraliste"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 10h7"/></svg><span>Une réponse à copier-coller, puis à mettre en œuvre vous-même.</span></div>
+            <div class="vs-cell vs-us" data-l="LucioleAI"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8" fill="rgba(242,193,78,.15)"/><path d="M6.5 10.3l2.4 2.4 4.6-5.2"/></svg><span>Le travail fait : posts publiés, devis relancés, clients répondus.</span></div>
+            <div class="vs-cell vs-crit">Quand ça avance ?</div>
+            <div class="vs-cell vs-them" data-l="Assistant généraliste"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 10h7"/></svg><span>Quand vous trouvez le temps de lui poser une question.</span></div>
+            <div class="vs-cell vs-us" data-l="LucioleAI"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8" fill="rgba(242,193,78,.15)"/><path d="M6.5 10.3l2.4 2.4 4.6-5.2"/></svg><span>En continu, 24 h/24, avec un récap clair chaque soir.</span></div>
+        </div>
+        <p class="vs-punch reveal"><span class="dim">Un assistant attend vos questions.</span><br>Une équipe avance <em class="sig">avec vous</em>.</p>
+        <p class="vs-legal">ChatGPT est une marque d'OpenAI et Claude une marque d'Anthropic. LucioleAI n'est affilié à aucune de ces sociétés.</p>
+      </div>
+    </section>
+
+    <!-- ============ OBJECTION : AGENT FAIT MAISON ============ -->
+    <section class="diy" id="fait-maison">
+      <div class="wrap grid">
+        <div>
+          <div class="reveal">
+            <span class="eyebrow">L'objection</span>
+            <h2 style="margin-top:18px"><q>J'ai créé mon propre agent avec Claude.</q>C'est exactement <em class="sig">le problème</em>.</h2>
+            <p class="burn">Vous vouliez arrêter de tout gérer seul. Bravo : maintenant, vous gérez <b>aussi</b> un agent. Vous n'avez pas monté une équipe. Vous avez monté un projet informatique, avec vous comme seul développeur, seul testeur et seul support. Le soir. Le week-end. Entre deux clients.</p>
+          </div>
+          <div class="diy-points reveal">
+            <div>
+              <h3>Un agent, ce n'est pas une équipe.</h3>
+              <p>Un seul prompt qui doit tout faire fait tout à moitié. Chez nous, 13 experts ont chacun un seul métier, et Léa vérifie que le travail est fait.</p>
+            </div>
+            <div>
+              <h3>« Ça marchait mardi. »</h3>
+              <p>Puis un outil change, une consigne saute, une réponse part de travers chez un client. Et c'est votre dimanche qui y passe. Maintenir l'équipe, c'est notre métier. Pas le vôtre.</p>
+            </div>
+            <div>
+              <h3>Votre métier, ce n'est pas le prompt.</h3>
+              <p>Chaque heure à bricoler votre agent est une heure où vous ne vendez pas. Claude est un excellent moteur. Mais un moteur, ce n'est pas une voiture, et vous n'êtes pas garagiste.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="receipt reveal" aria-label="La vraie facture d'un agent fait maison">
+          <div class="r-head"><strong>FACTURE</strong><span>Votre agent « fait maison »</span></div>
+            <div class="r-line"><span>Week-ends passés à écrire des prompts</span><i></i><b>tous</b></div>
+            <div class="r-line"><span>Développeur à appeler quand ça casse</span><i></i><b>vous</b></div>
+            <div class="r-line"><span>Support client quand ça bug à 23 h</span><i></i><b>vous</b></div>
+            <div class="r-line"><span>Mise à jour quand un outil change</span><i></i><b>vous, encore</b></div>
+            <div class="r-line"><span>Experts qui se répartissent le travail</span><i></i><b>aucun</b></div>
+            <div class="r-line"><span>Personne qui vérifie le résultat</span><i></i><b>personne</b></div>
+          <div class="r-total"><span>TOTAL</span><b>Le temps que vous vouliez gagner</b></div>
+          <div class="r-foot">Merci de votre visite. Revenez lundi, il aura encore cassé.</div>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="diy-punch reveal">Le meilleur agent fait maison,<br>c'est celui que vous n'avez <em class="sig">pas eu à faire</em>.</p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="faq-sec">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Questions</span>
+          <h2>Vous vous demandez sûrement…</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>C'est pour qui ?</summary>
+            <p>Pour les commerçants, artisans, indépendants et petites entreprises qui font tout eux-mêmes et n'ont pas le temps de tout gérer.</p>
+          </details>
+          <details>
+            <summary>Faut-il s'y connaître en IA ?</summary>
+            <p>Non. Vous parlez à Léa comme à une collègue, avec vos mots. C'est elle qui s'occupe de faire travailler les bons experts.</p>
+          </details>
+          <details>
+            <summary>Que se passe-t-il quand je rejoins la liste ?</summary>
+            <p>Vous êtes parmi les premiers prévenus de l'ouverture et vous bénéficierez d'une réduction sur votre abonnement. On ne vous écrit que pour ça.</p>
+          </details>
+          <details>
+            <summary>Est-ce que l'IA décide à ma place ?</summary>
+            <p>Jamais pour ce qui compte. L'équipe prépare et propose, vous validez. Pour un document important, comme un contrat, faites-le aussi relire par un professionnel.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="final" id="rejoindre">
+      <div class="wrap">
+        <img class="logo" src="assets/logo.svg" alt="LucioleAI">
+        <h2>Concentrez-vous sur <em class="sig">l'essentiel</em>.</h2>
+        <p class="lead">Rejoignez la liste d'attente et soyez parmi les premiers à travailler avec votre équipe.</p>
+        <div class="faces" id="faces" aria-hidden="true"></div>
+        <div class="waitlist" data-waitlist>
+          <form novalidate>
+            <div class="field">
+              <label class="hp">Entreprise <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+              <input type="email" name="email" placeholder="Votre adresse e-mail" autocomplete="email" required aria-label="Votre adresse e-mail">
+              <button class="btn" type="submit">Rejoindre la liste
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </button>
+            </div>
+            <p class="form-msg" role="alert" aria-live="polite"></p>
+          </form>
+          <div class="success" role="status">
+            <div class="s-top">
+              <div class="check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg></div>
+              <div><strong>Bienvenue dans l'équipe !</strong><small>Vous êtes sur la liste. Léa vous écrit dès que votre accès est prêt, avec votre réduction sur l'abonnement.</small></div>
+            </div>
+            <div class="s-team" aria-hidden="true"></div>
+            <div class="s-cap"><em>Léa et ses 12 experts</em> ont hâte de travailler pour vous.</div>
+          </div>
+          <p class="form-note">
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Réduction sur l'abonnement</span>
+            <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"/></svg>Désinscription en un clic</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="28" height="28" style="width:28px;height:28px"><span>Luciole<b>AI</b></span></a>
+      <span>Petite étincelle, grand impact pour votre activité.</span>
+      <span>© 2026 LucioleAI</span>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       CONFIGURATION DE LA LISTE D'ATTENTE
+       - Laissez vide si le site est hébergé sur Netlify : les inscriptions
+         arrivent dans Netlify > Forms > « waitlist », sans rien d'autre à faire.
+       - Sinon, collez ici l'URL d'un service qui accepte un POST JSON
+         (Google Sheets via Apps Script : voir ../luciole-waitlist-sheets/,
+         Formspree, un webhook Make/Zapier, votre API…).
+       ========================================================= */
+    const WAITLIST_ENDPOINT = "https://script.google.com/macros/s/AKfycbxqfATa6hjyIKKBziP1Z4LPef_wU3u5vjlx3x5Ixi0SPuw0c5P1U3gexpv3fcw-pJA4/exec";
+
+    const AGENTS = [
+      { id: "marketing",  name: "Clara",   trait: "l'astucieuse",           role: "Marketing",              pb: "Pas assez de clients ? Elle regarde vos concurrents et vous dit quoi faire pour attirer du monde.", g: 1 },
+      { id: "contenu",    name: "Jade",    trait: "la créative",            role: "Réseaux sociaux",        pb: "Pas le temps de publier ? Elle écrit vos posts, crée les images et publie pour vous.", g: 1 },
+      { id: "pub",        name: "Hugo",    trait: "l'économe",              role: "Publicité sur internet", pb: "Peur de jeter votre argent ? Il lance vos pubs et arrête celles qui ne rapportent rien.", g: 1 },
+      { id: "video",      name: "Maxime",  trait: "le perfectionniste",     role: "Vidéos",                 pb: "Une vidéo vous prend des heures ? Il la monte avec sous-titres et musique.", g: 1 },
+      { id: "seo",        name: "Paul",    trait: "le patient",             role: "Être trouvé sur Google", pb: "Personne ne vous trouve ? Il améliore votre site, petit à petit.", g: 1 },
+      { id: "commercial", name: "Thomas",  trait: "le tenace",              role: "Ventes",                 pb: "Des devis sans réponse ? Il relance, trouve de nouveaux clients et remplit votre agenda.", g: 2 },
+      { id: "client",     name: "Camille", trait: "la bienveillante",       role: "Service client",         pb: "Des clients qui attendent ? Elle répond à chacun, même le dimanche.", g: 2 },
+      { id: "telephone",  name: "Lucas",   trait: "l'infatigable",          role: "Standard téléphonique",  pb: "Des appels ratés ? Il décroche, note les rendez-vous et vous passe l'important.", g: 2 },
+      { id: "daf",        name: "Henri",   trait: "le prudent",             role: "Factures et argent",     pb: "Des clients qui tardent à payer ? Il range vos factures et repère les impayés.", g: 3 },
+      { id: "analyste",   name: "Sophie",  trait: "l'observatrice",         role: "Vos chiffres",           pb: "Vous ne savez pas ce qui marche ? Elle lit vos chiffres et vous dit quoi changer.", g: 3 },
+      { id: "juridique",  name: "Inès",    trait: "la rigoureuse",          role: "Contrats et papiers",    pb: "Peur de signer un mauvais contrat ? Elle prépare vos contrats et repère les pièges.", g: 3 },
+      { id: "rh",         name: "Emma",    trait: "la chasseuse de talents", role: "Recrutement",           pb: "Recruter prend trop de temps ? Elle écrit vos annonces et trie les CV.", g: 3 },
+    ];
+    const GROUPS = { 1: "Faire venir les clients", 2: "Vendre et répondre à vos clients", 3: "Gérer l'argent et les papiers" };
+    const img = id => `assets/agents/${id}-face.jpg`;
+    const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    // Orbite du hero
+    document.getElementById("orbit").innerHTML = AGENTS.map((a, i) =>
+      `<div class="agent" style="--a:${(360 / AGENTS.length) * i}deg"><img src="${img(a.id)}" alt="" loading="eager"></div>`).join("");
+
+    // Groupes de l'équipe
+    document.getElementById("groups").innerHTML = Object.entries(GROUPS).map(([g, title]) => {
+      const list = AGENTS.filter(a => a.g == g);
+      return `<div class="group reveal">
+        <div class="group-title"><h3>${title}</h3><span>${list.length} experts</span></div>
+        <div class="cards">${list.map(a => `
+          <article class="card">
+            <div class="who"><img src="${img(a.id)}" alt="${esc(a.name)}" loading="lazy">
+              <div><strong>${esc(a.name)}</strong><span class="trait">${esc(a.trait)}</span></div></div>
+            <div class="role">${esc(a.role)}</div>
+            <p>${esc(a.pb)}</p>
+          </article>`).join("")}</div></div>`;
+    }).join("");
+
+    // Visages du CTA final
+    document.getElementById("faces").innerHTML = ["coo", ...AGENTS.map(a => a.id)]
+      .map(id => `<img src="${img(id)}" alt="" loading="lazy">`).join("");
+
+    // Nav au scroll
+    const nav = document.getElementById("nav");
+    addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+    // Apparition au scroll
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // ---------- Liste d'attente ----------
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const isLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+    const KEY = "luciole-waitlist";
+
+    const TEAM_IDS = ["coo", ...AGENTS.map(a => a.id)];
+    document.querySelectorAll(".s-team").forEach(el => {
+      el.innerHTML = TEAM_IDS.map((id, i) => `<img src="${img(id)}" alt="" loading="lazy" style="--i:${i}">`).join("");
+    });
+
+    function markDone(celebrate) {
+      document.querySelectorAll("[data-waitlist]").forEach(w => {
+        w.classList.add("done");
+        w.classList.toggle("celebrate", !!celebrate);
+      });
+    }
+
+    // ---------- Confettis ----------
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function confetti(x, y) {
+      if (reduceMotion) return;
+      let cv = document.getElementById("confetti");
+      if (!cv) { cv = document.createElement("canvas"); cv.id = "confetti"; document.body.appendChild(cv); }
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const W = innerWidth, H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const COLORS = ["#F2C14E", "#FFD12E", "#FFE45A", "#FFAE1F", "#6A35C9", "#4A27A8", "#F4F5F2", "#8FE3B0"];
+      const parts = [];
+      const burst = (ox, oy, n, angle, spread, speed) => {
+        for (let k = 0; k < n; k++) {
+          const a = angle + (Math.random() - .5) * spread;
+          const v = speed * (.45 + Math.random() * .75);
+          parts.push({
+            x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+            r: 3 + Math.random() * 4.5, c: COLORS[(Math.random() * COLORS.length) | 0],
+            round: Math.random() < .6, rot: Math.random() * 6.28, vr: (Math.random() - .5) * .35,
+            wob: Math.random() * 6.28, life: 0, max: 150 + Math.random() * 90,
+          });
+        }
+      };
+      burst(x, y, 120, -Math.PI / 2, Math.PI * 1.1, 17);            // depuis le bouton
+      burst(0, H * .85, 80, -Math.PI / 3.2, Math.PI / 5, 24);        // canon gauche
+      burst(W, H * .85, 80, -Math.PI + Math.PI / 3.2, Math.PI / 5, 24); // canon droit
+      const tick = () => {
+        ctx.clearRect(0, 0, W, H);
+        let alive = 0;
+        for (const p of parts) {
+          if (p.life++ > p.max) continue;
+          alive++;
+          p.vx *= .985; p.vy = p.vy * .985 + .32;
+          p.wob += .12; p.x += p.vx + Math.sin(p.wob) * .6; p.y += p.vy; p.rot += p.vr;
+          const fade = Math.min(1, (p.max - p.life) / 40);
+          ctx.globalAlpha = fade; ctx.fillStyle = p.c;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.r, 0, 6.283); ctx.fill(); }
+          else { ctx.scale(1, Math.abs(Math.cos(p.wob))); ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); }
+          ctx.restore();
+        }
+        if (alive) requestAnimationFrame(tick); else cv.remove();
+      };
+      requestAnimationFrame(tick);
+    }
+    if (localStorage.getItem(KEY)) markDone();
+
+    async function submitEmail(email, source) {
+      if (WAITLIST_ENDPOINT) {
+        const payload = JSON.stringify({ email, source, page: location.href, date: new Date().toISOString() });
+        // Google Apps Script : envoi en text/plain pour éviter le blocage CORS du navigateur.
+        const isGoogle = WAITLIST_ENDPOINT.includes("script.google.com");
+        const r = await fetch(WAITLIST_ENDPOINT, {
+          method: "POST",
+          headers: isGoogle
+            ? { "Content-Type": "text/plain;charset=utf-8" }
+            : { "Content-Type": "application/json", "Accept": "application/json" },
+          body: payload,
+        });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        if (isGoogle) {
+          const res = await r.json().catch(() => ({}));
+          if (res.ok === false) throw new Error(res.error || "refusé");
+        }
+        return;
+      }
+      if (isLocal) {
+        console.info("[waitlist] Mode local : inscription simulée pour", email);
+        await new Promise(r => setTimeout(r, 600));
+        return;
+      }
+      // Netlify Forms
+      const r = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ "form-name": "waitlist", email, source }).toString(),
+      });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+    }
+
+    document.querySelectorAll("[data-waitlist] form").forEach((form, i) => {
+      const msg = form.querySelector(".form-msg");
+      const btn = form.querySelector("button");
+      const input = form.querySelector('input[name="email"]');
+      input.addEventListener("input", () => { msg.textContent = ""; });
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        if (form.company.value) return; // robot
+        const email = input.value.trim().toLowerCase();
+        if (!EMAIL_RE.test(email)) {
+          msg.textContent = "Cette adresse e-mail ne semble pas valide.";
+          input.focus();
+          return;
+        }
+        btn.disabled = true;
+        const label = btn.firstChild.textContent;
+        btn.firstChild.textContent = "Inscription… ";
+        try {
+          await submitEmail(email, i === 0 ? "hero" : "footer");
+          localStorage.setItem(KEY, "1");
+          const b = btn.getBoundingClientRect();
+          markDone(true);
+          confetti(b.left + b.width / 2, b.top + b.height / 2);
+        } catch (err) {
+          console.error(err);
+          msg.textContent = "Oups, l'inscription n'est pas passée. Réessayez dans un instant.";
+        } finally {
+          btn.disabled = false;
+          btn.firstChild.textContent = label;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
